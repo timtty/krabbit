@@ -5,6 +5,7 @@ services:
   opensearch:
     image: opensearchproject/opensearch:${OPENSEARCH_VERSION:-2.18.0}
     container_name: krabbit-opensearch
+    init: true                              # tini as PID 1: reaps healthcheck curls (Java never does)
     environment:
       - discovery.type=single-node
       - node.name=krabbit
